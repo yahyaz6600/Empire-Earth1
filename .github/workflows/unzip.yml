@@ -18,9 +18,9 @@ jobs:
       - name: Extract ZIP
         run: |
           mkdir -p /tmp/unpacked
-          unzip -q EmpireOfWar.zip -d /tmp/unpacked
+          unzip -q TheStrongestFortress-source.zip -d /tmp/unpacked
           cp -a /tmp/unpacked/. .
-          rm EmpireOfWar.zip
+          rm TheStrongestFortress-source.zip
 
       - name: Commit extracted files
         run: |
@@ -28,6 +28,6 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
           if ! git diff --cached --quiet; then
-            git commit -m "Extract project ZIP files"
+            git commit -m "Extract game project ZIP"
             git push
           fi
